@@ -1,0 +1,32 @@
+import pandas as pd
+# df = pd.read_csv("surf_data_2024.csv")
+# # print(df.head())
+# # print(df.columns)
+# # print(df[["Date","PeakPeriod","WindSpeed"]])
+# # BigWaves = df[df["SignificantWaveHeight"]> 2.0]
+# # print(BigWaves)
+# 
+# goodSwell = df[
+#     (df["PeakPeriod"] > 10) &
+#     (df["SignificantWaveHeight"] > 1.7)
+# ]
+# print(goodSwell)
+# 
+# df["WindSpeedSquared"] = df["WindSpeed"] ** 2
+# print(df)
+# 
+# df["WaveEnergy"] = df["PeakPeriod"]* df["SignificantWaveHeight"]
+# print(df)
+
+def loadData(filename="surf_data_2024.csv"):
+    df = pd.read_csv(filename)
+    return df
+
+def isWarmAndCalm(row):
+    return row["WindSpeed"] < 5 and row["PeakPeriod"] > 10
+
+#this RUNS the function.
+df = loadData()     
+
+df["WarmCalm"] = df.apply(isWarmAndCalm, axis=1)
+print(df)
